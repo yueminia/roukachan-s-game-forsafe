@@ -4,435 +4,193 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#f4efe4" />
-<meta name="description" content="10个施工现场场景、21处隐患。点击隐患，查看整改说明与规范依据，找齐后对比安全版本。" />
-<meta property="og:title" content="安全找茬 · 安全工程隐患识别训练" />
-<meta property="og:description" content="10个施工现场场景、21处隐患，点击排查，学习为什么危险。" />
-<meta property="og:type" content="website" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<title>安全找茬 · 安全工程隐患识别训练</title>
+<meta name="description" content="安全找茬游戏：10 个施工现场场景，21 处隐患。点击排查，查看整改说明与规范依据。" />
+<title>安全找茬 · 开始排查</title>
 <style>
   :root{
-    --ink:#182226;
-    --ink-2:#3d494d;
-    --muted:#7a817f;
-    --paper:#f4efe4;
-    --paper-2:#fbf8f0;
-    --card:#fffdf7;
-    --yellow:#f5b301;
-    --yellow-2:#ffd45e;
-    --red:#df563e;
-    --red-2:#f7d5cc;
-    --blue:#2e5e7e;
-    --green:#3f7659;
+    --ink:#182226; --ink-2:#3d494d; --muted:#7a817f; --paper:#f4efe4; --paper-2:#fbf8f0;
+    --card:#fffdf7; --yellow:#f5b301; --red:#df563e; --blue:#2e5e7e; --green:#3f7659;
     --line:rgba(24,34,38,.16);
-    --shadow:0 14px 34px rgba(35,29,18,.14);
-    --radius:20px;
-    --font:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
+  *{box-sizing:border-box}
   body{
-    min-height:100dvh;
-    font-family:var(--font);
-    color:var(--ink);
-    background:
-      radial-gradient(circle at 12% 8%, rgba(245,179,1,.16), transparent 28%),
-      radial-gradient(circle at 88% 82%, rgba(46,94,126,.10), transparent 26%),
-      #ded7c8;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:24px 12px;
-  }
-  body::before{
-    content:"";
-    position:fixed;inset:0;pointer-events:none;opacity:.32;
-    background-image:linear-gradient(rgba(24,34,38,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(24,34,38,.055) 1px,transparent 1px);
-    background-size:28px 28px;
-    mask-image:radial-gradient(ellipse at center,#000 20%,transparent 78%);
+    margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 10px;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(circle at 10% 5%,rgba(245,179,1,.16),transparent 30%),#ded7c8;
   }
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   img{display:block;max-width:100%}
   .app{
-    position:relative;
-    width:min(430px,100%);
-    min-height:min(900px,calc(100dvh - 48px));
-    background:var(--paper);
-    border:1px solid rgba(24,34,38,.18);
-    border-radius:28px;
-    box-shadow:0 30px 80px rgba(45,36,20,.25),0 2px 0 rgba(255,255,255,.8) inset;
-    overflow:hidden;
-    isolation:isolate;
-  }
-  .app::after{
-    content:"";position:absolute;inset:0;pointer-events:none;z-index:50;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
-    opacity:.17;mix-blend-mode:multiply;
+    width:min(430px,100%);min-height:min(900px,calc(100dvh - 40px));background:var(--paper);
+    border:1px solid rgba(24,34,38,.18);border-radius:26px;box-shadow:0 30px 80px rgba(45,36,20,.25);
+    overflow:hidden;position:relative
   }
   .screen{display:none;min-height:100%;flex-direction:column}
   .screen.active{display:flex}
-  .safe-area{padding:calc(18px + env(safe-area-inset-top)) 18px 22px}
-
-  /* ————— home ————— */
-  .home-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}
-  .brand-mark{
-    width:38px;height:38px;border-radius:12px;background:var(--ink);color:var(--yellow);
-    display:grid;place-items:center;box-shadow:4px 4px 0 rgba(24,34,38,.14)
-  }
-  .brand-mark svg{width:22px;height:22px}
-  .ghost-btn{
-    font-size:12px;font-weight:700;color:var(--ink-2);padding:8px 11px;border:1px solid var(--line);
-    border-radius:999px;background:rgba(255,255,255,.42)
-  }
-  .hero{position:relative;padding:6px 2px 18px}
-  .kicker{
-    display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.18em;
-    color:var(--blue);text-transform:uppercase;margin-bottom:12px
-  }
+  .safe-area{padding:20px 18px 22px;flex:1;display:flex;flex-direction:column}
+  .home-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900}
+  .brand-mark{width:36px;height:36px;border-radius:11px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;box-shadow:3px 3px 0 rgba(24,34,38,.14)}
+  .brand-mark svg{width:21px;height:21px}
+  .ghost{font-size:11px;font-weight:800;color:var(--ink-2);padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.42)}
+  .kicker{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--blue);text-transform:uppercase;margin-bottom:12px}
   .kicker::before{content:"";width:18px;height:3px;background:var(--blue);border-radius:2px}
-  .hero h1{
-    margin:0;font-size:54px;line-height:.96;letter-spacing:-.055em;font-weight:950;
-    text-wrap:balance
-  }
-  .hero h1 span{
-    display:inline-block;position:relative;z-index:1;color:var(--ink);padding:0 4px
-  }
-  .hero h1 span::before{
-    content:"";position:absolute;left:0;right:0;bottom:3px;height:19px;background:var(--yellow);
-    z-index:-1;transform:rotate(-1.5deg);border-radius:2px
-  }
-  .hero p{margin:16px 0 0;max-width:29em;color:var(--ink-2);font-size:13px;line-height:1.75}
-  .hero-stats{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap}
-  .stat{
-    flex:1;min-width:92px;background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:11px 12px;box-shadow:0 3px 0 rgba(24,34,38,.06)
-  }
-  .stat b{display:block;font-size:24px;line-height:1;letter-spacing:-.04em}
-  .stat span{display:block;margin-top:5px;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.06em}
-  .guide-strip{
-    margin:6px 0 24px;border:1px solid var(--line);border-radius:14px;
-    background:linear-gradient(135deg,#fff7d9,#fffdf5);padding:11px 13px;
-    font-size:11px;line-height:1.5;color:#5c4a13;display:flex;gap:9px;align-items:flex-start
-  }
-  .guide-strip svg{flex:0 0 auto;width:17px;height:17px;margin-top:1px}
-  .guide-strip b{font-weight:900}
-  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
-  .section-head h2{margin:0;font-size:20px;letter-spacing:-.03em}
-  .section-head span{font-size:10px;color:var(--muted);font-weight:700}
-  .level-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .level-card{
-    position:relative;text-align:left;background:var(--card);border:1.5px solid var(--ink);
-    border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 rgba(24,34,38,.91);
-    transition:transform .16s ease,box-shadow .16s ease
-  }
-  .level-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 rgba(24,34,38,.91)}
+  h1{margin:0;font-size:52px;line-height:.96;letter-spacing:-.06em;font-weight:950}
+  h1 span{display:inline-block;position:relative;z-index:1;padding:0 4px}
+  h1 span::before{content:"";position:absolute;left:0;right:0;bottom:3px;height:18px;background:var(--yellow);z-index:-1;transform:rotate(-1.5deg);border-radius:2px}
+  .hero p{margin:16px 0 0;font-size:13px;line-height:1.75;color:var(--ink-2)}
+  .stats{display:flex;gap:9px;margin-top:20px}
+  .stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 12px;box-shadow:0 3px 0 rgba(24,34,38,.06)}
+  .stat b{display:block;font-size:24px;line-height:1}
+  .stat span{display:block;margin-top:5px;font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.06em}
+  .guide{margin:18px 0 22px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,#fff7d9,#fffdf5);font-size:10px;line-height:1.55;color:#5c4a13;display:flex;gap:8px}
+  .guide i{flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:var(--yellow);border:1px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:11px}
+  .section-head h2{margin:0;font-size:19px;letter-spacing:-.03em}
+  .section-head span{font-size:9px;color:var(--muted);font-weight:800}
+  .level-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .level-card{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--ink);border-radius:15px;overflow:hidden;box-shadow:4px 4px 0 rgba(24,34,38,.9);transition:transform .15s,box-shadow .15s}
+  .level-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 rgba(24,34,38,.9)}
   .level-thumb{position:relative;aspect-ratio:1.18/1;overflow:hidden;background:#d8d3c7}
-  .level-thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.95)}
-  .level-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,18,20,.76),transparent 62%)}
-  .level-no{
-    position:absolute;left:9px;top:9px;z-index:2;width:27px;height:27px;border-radius:9px;
-    background:var(--yellow);border:1.5px solid var(--ink);display:grid;place-items:center;
-    font-size:11px;font-weight:950
-  }
-  .level-tag{
-    position:absolute;right:9px;top:9px;z-index:2;background:rgba(255,255,255,.9);
-    border-radius:999px;padding:4px 7px;font-size:9px;font-weight:800;color:var(--ink)
-  }
-  .level-meta{position:absolute;left:10px;right:10px;bottom:8px;z-index:2;color:#fff}
-  .level-meta strong{display:block;font-size:13px;letter-spacing:-.02em}
-  .level-meta span{display:block;margin-top:2px;font-size:9px;opacity:.78;font-weight:600}
-  .level-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 9px}
-  .hazard-count{font-size:10px;font-weight:800;color:var(--ink-2)}
-  .hazard-count b{color:var(--red)}
-  .stars{display:flex;gap:2px}
-  .star{width:12px;height:12px;color:#d6cfbf}
-  .star.on{color:var(--yellow)}
-  .star svg{width:100%;height:100%;display:block}
-  .home-foot{padding:20px 2px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:9px}
-  .home-foot a{color:var(--ink-2);font-weight:800;text-decoration:underline;text-decoration-color:rgba(24,34,38,.25);text-underline-offset:2px}
+  .level-thumb img{width:100%;height:100%;object-fit:cover}
+  .level-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,18,20,.78),transparent 62%)}
+  .level-no{position:absolute;left:8px;top:8px;z-index:2;width:26px;height:26px;border-radius:8px;background:var(--yellow);border:1.5px solid var(--ink);display:grid;place-items:center;font-size:10px;font-weight:900}
+  .level-tag{position:absolute;right:8px;top:8px;z-index:2;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 6px;font-size:8px;font-weight:800}
+  .level-meta{position:absolute;left:9px;right:9px;bottom:8px;z-index:2;color:#fff}
+  .level-meta strong{display:block;font-size:12px}
+  .level-meta span{display:block;margin-top:2px;font-size:8px;opacity:.8}
+  .level-bottom{display:flex;align-items:center;justify-content:space-between;padding:8px 9px;font-size:9px;font-weight:800}
+  .level-bottom b{color:var(--red)}
+  .stars{color:#d6cfbf;letter-spacing:1px;font-size:11px}.stars .on{color:var(--yellow)}
+  .home-foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:8px}
+  .home-foot a{color:var(--ink-2);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 
-  /* ————— game ————— */
-  #game{background:var(--paper)}
-  .game-head{
-    display:flex;align-items:center;gap:11px;padding:calc(14px + env(safe-area-inset-top)) 15px 9px
-  }
-  .icon-btn{
-    width:36px;height:36px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);
-    display:grid;place-items:center;box-shadow:2px 2px 0 rgba(24,34,38,.9);flex:0 0 auto
-  }
-  .icon-btn svg{width:18px;height:18px}
+  .game-head{display:flex;align-items:center;gap:10px;padding:14px 14px 8px}
+  .icon-btn{width:34px;height:34px;border-radius:11px;border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center;box-shadow:2px 2px 0 rgba(24,34,38,.9);flex:0 0 auto}
+  .icon-btn svg{width:17px;height:17px}
   .game-title{flex:1;min-width:0}
-  .game-title h2{margin:0;font-size:16px;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .game-title p{margin:3px 0 0;font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.03em}
-  .sound-btn{
-    position:relative;flex:0 0 auto;width:32px;height:32px;border-radius:10px;
-    border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center;
-    box-shadow:2px 2px 0 rgba(24,34,38,.9)
-  }
-  .sound-btn svg{width:16px;height:16px}
-  .sound-btn.off{color:var(--muted);background:#f0ebdf}
-  .sound-btn.off .wave{display:none}
-  .sound-btn.off::after{
-    content:"";position:absolute;width:19px;height:2px;border-radius:2px;
-    background:var(--red);transform:rotate(-45deg)
-  }
-  .timer{
-    flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:13px;font-weight:900;
-    background:var(--ink);color:var(--paper);padding:7px 9px;border-radius:10px;letter-spacing:.03em
-  }
-  .progress-row{display:flex;align-items:center;gap:9px;padding:2px 16px 10px}
-  .progress-text{font-size:10px;font-weight:800;color:var(--ink-2);white-space:nowrap}
-  .progress-text b{font-size:13px;color:var(--ink)}
-  .progress-track{flex:1;height:7px;border-radius:99px;background:rgba(24,34,38,.12);overflow:hidden}
-  .progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),#ffce3a);border-radius:99px;transition:width .35s cubic-bezier(.2,.8,.2,1)}
-  .hint-btn{
-    display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;
-    background:#fff6d5;border:1px solid rgba(146,104,0,.28);color:#7b5a00;
-    padding:6px 8px;border-radius:9px;white-space:nowrap
-  }
-  .hint-btn svg{width:13px;height:13px}
-  .stage-wrap{padding:0 12px}
-  .stage{
-    position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;
-    border:2px solid var(--ink);background:#cfd6d4;box-shadow:0 5px 0 rgba(24,34,38,.88);
-    touch-action:manipulation;user-select:none
-  }
+  .game-title h2{margin:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .game-title p{margin:2px 0 0;font-size:8px;color:var(--muted);font-weight:700}
+  .sound-btn{position:relative;flex:0 0 auto;width:31px;height:31px;border-radius:9px;border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center;box-shadow:2px 2px 0 rgba(24,34,38,.9)}
+  .sound-btn svg{width:15px;height:15px}.sound-btn.off{color:var(--muted);background:#f0ebdf}.sound-btn.off .wave{display:none}
+  .sound-btn.off::after{content:"";position:absolute;width:18px;height:2px;background:var(--red);transform:rotate(-45deg);border-radius:2px}
+  .timer{flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:12px;font-weight:900;background:var(--ink);color:var(--paper);padding:7px 8px;border-radius:9px}
+  .progress-row{display:flex;align-items:center;gap:8px;padding:2px 15px 9px}
+  .progress-text{font-size:9px;font-weight:800;white-space:nowrap}.progress-text b{font-size:12px}
+  .progress-track{flex:1;height:6px;border-radius:99px;background:rgba(24,34,38,.12);overflow:hidden}
+  .progress-track i{display:block;height:100%;width:0;background:var(--yellow);border-radius:99px;transition:width .3s}
+  .hint-btn{font-size:9px;font-weight:900;background:#fff6d5;border:1px solid rgba(146,104,0,.28);color:#7b5a00;padding:5px 7px;border-radius:8px}
+  .stage-wrap{padding:0 11px}
+  .stage{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;border:2px solid var(--ink);border-radius:15px;background:#cfd6d4;box-shadow:0 5px 0 rgba(24,34,38,.88);user-select:none;touch-action:manipulation}
   .stage img.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
-  .stage .hazard-layer{z-index:2;transition:opacity .85s ease}
-  .stage .safe-layer{z-index:1}
+  .safe-layer{z-index:1}.hazard-layer{z-index:2;transition:opacity .7s}.hazard-layer.fade{opacity:0}
   .patches{position:absolute;inset:0;z-index:3;pointer-events:none}
-  .patch{
-    position:absolute;border-radius:50%;background-repeat:no-repeat;
-    box-shadow:0 0 0 2px rgba(245,179,1,.85),0 0 0 7px rgba(245,179,1,.18);
-    animation:patchIn .42s cubic-bezier(.18,.9,.3,1.2) both;
-    transform-origin:center;
-  }
-  .patch.rect{border-radius:14px}
-  .patch.rect::after{display:none}
-  .patch::after{
-    content:"";position:absolute;inset:-6px;border-radius:inherit;
-    border:1px dashed rgba(255,255,255,.85);opacity:.75
-  }
+  .patch{position:absolute;border-radius:50%;background-repeat:no-repeat;box-shadow:0 0 0 2px rgba(245,179,1,.9),0 0 0 7px rgba(245,179,1,.18);animation:patchIn .42s cubic-bezier(.18,.9,.3,1.2) both;transform-origin:center}
+  .patch.rect{border-radius:12px}.patch.rect::after{display:none}
+  .patch::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:1px dashed rgba(255,255,255,.8)}
   @keyframes patchIn{from{transform:scale(.1);opacity:0}to{transform:scale(1);opacity:1}}
-  .stage.complete .hazard-layer{opacity:0}
-  .stage.complete .patches{opacity:0;transition:opacity .5s ease}
-  .stage.shake{animation:shake .32s ease}
-  @keyframes shake{0%,100%{transform:translateX(0)}22%{transform:translateX(-6px)}44%{transform:translateX(6px)}66%{transform:translateX(-3px)}84%{transform:translateX(3px)}}
-  .stage-badge{
-    position:absolute;z-index:6;left:50%;top:10px;transform:translateX(-50%);
-    background:rgba(24,34,38,.84);color:#fff;border:1px solid rgba(255,255,255,.22);
-    padding:6px 10px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.04em;
-    backdrop-filter:blur(5px);white-space:nowrap;transition:opacity .2s;pointer-events:none
-  }
-  .stage.complete .stage-badge{background:rgba(46,94,126,.92)}
-  .stage-counter{
-    position:absolute;z-index:6;right:9px;bottom:9px;background:rgba(255,253,247,.92);
-    border:1px solid rgba(24,34,38,.2);border-radius:9px;padding:4px 7px;
-    font-size:9px;font-weight:900;letter-spacing:.04em;color:var(--ink);pointer-events:none
-  }
-  .hint-ring{
-    position:absolute;z-index:5;border-radius:50%;border:2px dashed #fff;
-    box-shadow:0 0 0 3px rgba(245,179,1,.9),0 0 0 9px rgba(245,179,1,.22);
-    pointer-events:none;opacity:0;transform:scale(.8)
-  }
+  .stage.complete .hazard-layer{opacity:0}.stage.complete .patches{opacity:0;transition:opacity .4s}
+  .stage.shake{animation:shake .32s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-2px)}}
+  .stage-badge{position:absolute;z-index:6;left:50%;top:9px;transform:translateX(-50%);background:rgba(24,34,38,.84);color:#fff;border:1px solid rgba(255,255,255,.2);padding:5px 9px;border-radius:999px;font-size:8px;font-weight:800;white-space:nowrap;pointer-events:none}
+  .stage-counter{position:absolute;z-index:6;right:8px;bottom:8px;background:rgba(255,253,247,.92);border:1px solid rgba(24,34,38,.2);border-radius:8px;padding:4px 6px;font-size:8px;font-weight:900;pointer-events:none}
+  .hint-ring{position:absolute;z-index:5;border-radius:50%;border:2px dashed #fff;box-shadow:0 0 0 3px rgba(245,179,1,.9),0 0 0 8px rgba(245,179,1,.2);pointer-events:none;opacity:0}
   .hint-ring.show{animation:hintPulse 1s ease-in-out 3;opacity:1}
   @keyframes hintPulse{0%,100%{transform:scale(.92);opacity:.9}50%{transform:scale(1.08);opacity:.35}}
-  .tap-ripple{position:absolute;z-index:7;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;border:2px solid #fff;animation:ripple .55s ease-out both}
-  .tap-ripple.bad{border-color:#ff6b52;box-shadow:0 0 0 4px rgba(223,86,62,.3)}
-  .tap-ripple.good{border-color:#ffe173;box-shadow:0 0 0 4px rgba(245,179,1,.35)}
+  .tap-ripple{position:absolute;z-index:7;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid #fff;pointer-events:none;animation:ripple .55s ease-out both}
+  .tap-ripple.bad{border-color:#ff6b52}.tap-ripple.good{border-color:#ffe173}
   @keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(3.6);opacity:0}}
-  .coach{
-    display:flex;gap:10px;align-items:flex-start;margin:14px 16px 0;padding:10px 12px;
-    border:1px dashed rgba(24,34,38,.26);border-radius:12px;background:rgba(255,253,247,.55)
-  }
-  .coach-mark{
-    width:22px;height:22px;border-radius:7px;background:var(--yellow);border:1px solid var(--ink);
-    display:grid;place-items:center;font-size:12px;font-weight:950;flex:0 0 auto
-  }
-  .coach b{display:block;font-size:10px;letter-spacing:.02em}
-  .coach span{display:block;margin-top:3px;font-size:9px;line-height:1.55;color:var(--muted)}
-  .game-foot{padding:13px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .foot-note{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--muted);font-weight:700;line-height:1.4}
-  .foot-note i{width:6px;height:6px;border-radius:50%;background:var(--yellow);flex:0 0 auto}
-  .dots{display:flex;gap:5px}
-  .dot-pill{width:18px;height:5px;border-radius:99px;background:rgba(24,34,38,.16);transition:background .25s,width .25s}
-  .dot-pill.on{background:var(--yellow);width:25px}
-  .dot-pill.all{background:var(--green)}
+  .coach{display:flex;gap:8px;margin:12px 14px 0;padding:9px 11px;border:1px dashed rgba(24,34,38,.26);border-radius:11px;background:rgba(255,253,247,.55)}
+  .coach i{flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:var(--yellow);border:1px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:900}
+  .coach b{display:block;font-size:9px}.coach span{display:block;margin-top:2px;font-size:8px;line-height:1.5;color:var(--muted)}
+  .game-foot{padding:11px 15px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+  .foot-note{font-size:8px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:5px}.foot-note i{width:5px;height:5px;border-radius:50%;background:var(--yellow)}
+  .dots{display:flex;gap:4px}.dot{width:16px;height:4px;border-radius:99px;background:rgba(24,34,38,.16)}.dot.on{background:var(--yellow);width:22px}
 
-  /* ————— sheet ————— */
-  .sheet-wrap{position:absolute;inset:0;z-index:40;display:none}
-  .sheet-wrap.open{display:block}
-  .sheet-backdrop{position:absolute;inset:0;background:rgba(17,24,25,.46);backdrop-filter:blur(2px);animation:fadeIn .2s ease}
-  .sheet{
-    position:absolute;left:0;right:0;bottom:0;background:var(--paper-2);
-    border-radius:24px 24px 0 0;padding:10px 19px calc(18px + env(safe-area-inset-bottom));
-    box-shadow:0 -18px 50px rgba(15,20,20,.22);animation:sheetIn .34s cubic-bezier(.18,.9,.3,1.08);max-height:88%;overflow:auto
-  }
+  .sheet-wrap{position:absolute;inset:0;z-index:40;display:none}.sheet-wrap.open{display:block}
+  .sheet-mask{position:absolute;inset:0;background:rgba(17,24,25,.48);backdrop-filter:blur(2px)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:var(--paper-2);border-radius:22px 22px 0 0;padding:9px 18px 18px;box-shadow:0 -18px 50px rgba(15,20,20,.22);animation:sheetIn .32s cubic-bezier(.18,.9,.3,1.08)}
   @keyframes sheetIn{from{transform:translateY(105%)}to{transform:translateY(0)}}
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  .sheet-grip{width:38px;height:4px;border-radius:99px;background:rgba(24,34,38,.2);margin:0 auto 13px}
-  .sheet-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-  .badge{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:900;letter-spacing:.04em;padding:5px 8px;border-radius:7px}
-  .badge.high{background:#fde2da;color:#a52e1b}
-  .badge.medium{background:#fff0c2;color:#7c5b00}
-  .sheet-index{font-size:9px;color:var(--muted);font-weight:800}
-  .sheet h3{margin:0 0 7px;font-size:24px;line-height:1.15;letter-spacing:-.045em}
-  .sheet-risk{margin:0 0 14px;font-size:11px;line-height:1.55;color:var(--red);font-weight:800}
-  .sheet-block{border-top:1px solid var(--line);padding:12px 0 2px}
-  .sheet-block h4{margin:0 0 5px;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-  .sheet-block p{margin:0 0 8px;font-size:12px;line-height:1.72;color:var(--ink-2)}
-  .sheet-block.fix{background:linear-gradient(135deg,rgba(63,118,89,.09),rgba(63,118,89,.02));border-radius:12px;padding:12px 11px 4px;margin:6px 0 11px;border-top:0}
+  .sheet-grip{width:36px;height:4px;border-radius:99px;background:rgba(24,34,38,.2);margin:0 auto 12px}
+  .sheet-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+  .badge{font-size:8px;font-weight:900;padding:5px 8px;border-radius:6px}.badge.high{background:#fde2da;color:#a52e1b}.badge.medium{background:#fff0c2;color:#7c5b00}
+  .sheet-index{font-size:8px;color:var(--muted);font-weight:800}
+  .sheet h3{margin:0 0 6px;font-size:23px;line-height:1.15;letter-spacing:-.04em}
+  .sheet-risk{margin:0 0 12px;color:var(--red);font-size:10px;line-height:1.5;font-weight:800}
+  .sheet-block{border-top:1px solid var(--line);padding:11px 0 2px}
+  .sheet-block h4{margin:0 0 4px;font-size:9px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+  .sheet-block p{margin:0 0 7px;font-size:11px;line-height:1.7;color:var(--ink-2)}
+  .sheet-block.fix{background:linear-gradient(135deg,rgba(63,118,89,.1),rgba(63,118,89,.02));border-top:0;border-radius:11px;padding:11px 10px 4px;margin:5px 0 10px}
   .sheet-block.fix h4{color:var(--green)}
-  .sheet-standard{display:flex;gap:8px;align-items:flex-start;background:#f1ecdf;border-radius:10px;padding:9px 10px;margin-bottom:14px}
-  .sheet-standard span{flex:0 0 auto;font-size:9px;font-weight:900;color:var(--muted);padding-top:1px}
-  .sheet-standard p{margin:0;font-size:9px;line-height:1.55;color:#66665c}
-  .primary{
-    width:100%;background:var(--ink);color:#fff;border-radius:13px;padding:13px 16px;
-    font-size:13px;font-weight:900;letter-spacing:.03em;box-shadow:0 4px 0 rgba(24,34,38,.18);
-    transition:transform .14s ease,box-shadow .14s ease
-  }
-  .primary:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(24,34,38,.18)}
+  .standard{display:flex;gap:7px;background:#f1ecdf;border-radius:9px;padding:8px 9px;margin-bottom:12px}
+  .standard span{flex:0 0 auto;font-size:8px;font-weight:900;color:var(--muted)}
+  .standard p{margin:0;font-size:8px;line-height:1.5;color:#66665c}
+  .primary{width:100%;background:var(--ink);color:#fff;border-radius:12px;padding:12px 15px;font-size:12px;font-weight:900;box-shadow:0 4px 0 rgba(24,34,38,.18)}
   .primary.yellow{background:var(--yellow);color:var(--ink);box-shadow:0 4px 0 rgba(120,86,0,.28)}
-  .text-btn{display:block;width:100%;padding:12px;font-size:11px;font-weight:800;color:var(--muted);margin-top:2px}
 
-  /* ————— result / compare ————— */
-  .modal-wrap{position:absolute;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:18px}
-  .modal-wrap.open{display:flex}
-  .modal-backdrop{position:absolute;inset:0;background:rgba(17,24,25,.62);backdrop-filter:blur(3px);animation:fadeIn .2s ease}
-  .result-card{
-    position:relative;z-index:1;width:100%;max-height:92%;overflow:auto;background:var(--paper-2);
-    border-radius:24px;padding:24px 19px 18px;box-shadow:0 26px 70px rgba(0,0,0,.3);
-    animation:cardIn .35s cubic-bezier(.18,.9,.3,1.12)
-  }
-  @keyframes cardIn{from{transform:translateY(22px) scale(.96);opacity:0}to{transform:none;opacity:1}}
-  .result-badge{display:inline-block;background:var(--green);color:#fff;font-size:9px;font-weight:900;letter-spacing:.16em;padding:5px 9px;border-radius:5px;transform:rotate(-2deg)}
-  .result-card h2{margin:10px 0 2px;font-size:30px;letter-spacing:-.05em;line-height:1.05}
-  .result-sub{margin:6px 0 0;font-size:11px;color:var(--muted)}
-  .result-stars{display:flex;gap:5px;margin:14px 0 6px;color:var(--yellow)}
-  .result-stars .star{width:27px;height:27px}
-  .result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}
-  .result-stat{background:#f2eddf;border-radius:11px;padding:9px 8px;text-align:center}
-  .result-stat b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-  .result-stat span{display:block;margin-top:3px;font-size:8px;color:var(--muted);font-weight:800;letter-spacing:.04em}
-  .result-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:14px;display:grid;gap:7px}
-  .result-item{display:flex;gap:8px;align-items:flex-start;font-size:10px;line-height:1.45;color:var(--ink-2)}
-  .result-item i{width:14px;height:14px;border-radius:50%;background:#dcebdd;color:var(--green);display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:900;flex:0 0 auto;margin-top:1px}
-  .result-item b{font-weight:900;color:var(--ink)}
-  .result-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
-  .result-actions .primary{padding:12px 10px;font-size:11px}
-  .outline-btn{border:1.5px solid var(--ink);border-radius:13px;padding:12px 10px;font-size:11px;font-weight:900;background:var(--card)}
-  .compare-card{position:relative;z-index:1;width:100%;background:#171e20;border-radius:22px;padding:14px;box-shadow:0 26px 70px rgba(0,0,0,.4);animation:cardIn .3s ease}
-  .compare-head{display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:10px}
-  .compare-head h3{margin:0;font-size:14px;letter-spacing:-.02em}
-  .compare-close{color:#fff;width:29px;height:29px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
-  .compare-stage{position:relative;aspect-ratio:3/4;border-radius:13px;overflow:hidden;background:#000}
+  .modal{position:absolute;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}
+  .modal-mask{position:absolute;inset:0;background:rgba(17,24,25,.62);backdrop-filter:blur(3px)}
+  .result{position:relative;z-index:1;width:100%;max-height:92%;overflow:auto;background:var(--paper-2);border-radius:22px;padding:22px 18px 15px;box-shadow:0 26px 70px rgba(0,0,0,.3);animation:cardIn .32s}
+  @keyframes cardIn{from{transform:translateY(20px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .result-badge{display:inline-block;background:var(--green);color:#fff;font-size:8px;font-weight:900;letter-spacing:.14em;padding:5px 8px;border-radius:4px;transform:rotate(-2deg)}
+  .result h2{margin:9px 0 2px;font-size:27px;letter-spacing:-.05em}.result-sub{margin:5px 0 0;font-size:10px;color:var(--muted)}
+  .result-stars{margin:12px 0 5px;font-size:25px;letter-spacing:3px;color:#d6cfbf}.result-stars .on{color:var(--yellow)}
+  .result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+  .result-stat{background:#f2eddf;border-radius:9px;padding:8px;text-align:center}.result-stat b{display:block;font-size:15px}.result-stat span{display:block;margin-top:2px;font-size:7px;color:var(--muted);font-weight:800}
+  .result-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:12px;display:grid;gap:5px}
+  .result-item{display:flex;gap:7px;font-size:9px;line-height:1.4;color:var(--ink-2)}.result-item i{width:13px;height:13px;border-radius:50%;background:#dcebdd;color:var(--green);display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:900;flex:0 0 auto}
+  .result-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:7px}.result-actions .primary{padding:11px 8px;font-size:10px}
+  .outline{border:1.5px solid var(--ink);border-radius:12px;padding:11px 8px;font-size:10px;font-weight:900;background:var(--card)}
+  .text-btn{width:100%;padding:10px;font-size:10px;color:var(--muted);font-weight:800;margin-top:2px}
+  .compare-card{position:relative;z-index:1;width:100%;background:#171e20;border-radius:20px;padding:12px;box-shadow:0 26px 70px rgba(0,0,0,.4)}
+  .compare-head{display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:9px}.compare-head h3{margin:0;font-size:13px}
+  .compare-close{color:#fff;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+  .compare-stage{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:12px;background:#000}
   .compare-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-  .compare-safe{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
-  .compare-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
-  .compare-line::after{content:"↔";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:#fff;color:#182226;display:grid;place-items:center;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(0,0,0,.3)}
-  .compare-range{position:absolute;inset:auto 0 0;width:100%;height:100%;opacity:0;cursor:ew-resize;direction:rtl}
-  .compare-label{position:absolute;bottom:9px;font-size:8px;font-weight:900;color:#fff;background:rgba(0,0,0,.52);padding:4px 7px;border-radius:5px;backdrop-filter:blur(4px)}
-  .compare-label.before{left:8px}.compare-label.after{right:8px}
-
-  /* ————— toast ————— */
-  .toast{
-    position:absolute;z-index:60;left:50%;top:13%;transform:translate(-50%,-8px);
-    background:rgba(24,34,38,.93);color:#fff;border:1px solid rgba(255,255,255,.18);
-    border-radius:11px;padding:9px 12px;font-size:10px;line-height:1.45;font-weight:700;
-    max-width:82%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
-    box-shadow:0 10px 24px rgba(0,0,0,.22)
-  }
+  .compare-safe{position:absolute;inset:0;overflow:hidden}.compare-safe img{width:100%;height:100%;object-fit:fill}
+  .compare-line{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}
+  .compare-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+  .compare-label{position:absolute;bottom:8px;font-size:7px;font-weight:900;color:#fff;background:rgba(0,0,0,.55);padding:4px 6px;border-radius:4px}.compare-label.before{left:7px}.compare-label.after{right:7px}
+  .toast{position:absolute;z-index:60;left:50%;top:13%;transform:translate(-50%,-8px);background:rgba(24,34,38,.93);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 11px;font-size:9px;font-weight:700;max-width:82%;text-align:center;opacity:0;pointer-events:none;transition:.2s}
   .toast.show{opacity:1;transform:translate(-50%,0)}
-  .toast.good{border-color:rgba(245,179,1,.55);background:rgba(52,44,18,.95)}
-  .toast.bad{border-color:rgba(223,86,62,.6)}
-
-  @media (max-width:390px){
-    .hero h1{font-size:46px}
-    .level-grid{gap:10px}
-    .stage-wrap{padding:0 9px}
-    .game-foot{padding-left:13px;padding-right:13px}
-    .sheet h3{font-size:21px}
-  }
-  @media (min-width:700px){
-    body{padding:32px}
-    .app{min-height:860px}
-  }
+  @media (max-width:390px){h1{font-size:45px}.level-grid{gap:9px}.stage-wrap{padding:0 8px}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
-  <!-- HOME -->
   <section class="screen active" id="homeScreen">
-    <div class="safe-area" style="flex:1;display:flex;flex-direction:column">
+    <div class="safe-area">
       <div class="home-top">
-        <div class="brand">
-          <span class="brand-mark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.1 7.5 9.5 4.3-1.4 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.1 2.1 2.1 4.3-4.5"/></svg>
-          </span>
-          <span>安全找茬局</span>
-        </div>
-        <button class="ghost-btn" id="resetBtn">重置进度</button>
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.1 7.5 9.5 4.3-1.4 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.1 2.1 2.1 4.3-4.5"/></svg></span><span>安全找茬局</span></div>
+        <a class="ghost" href="index.html">游戏介绍</a>
       </div>
-
-      <div class="hero">
-        <div class="kicker">Safety inspection training</div>
-        <h1>找隐患<br><span>学安全</span></h1>
-        <p>进入施工现场，点击你看到的隐患。每消除一处，就解锁一条“为什么危险”和正确做法。</p>
-        <div class="hero-stats">
-          <div class="stat"><b>10</b><span>实景关卡</span></div>
-          <div class="stat"><b>21</b><span>隐患判定点</span></div>
-          <div class="stat"><b id="starTotal">0</b><span>已获星星</span></div>
-        </div>
+      <div class="kicker">Safety inspection training</div>
+      <h1>找隐患<br><span>学安全</span></h1>
+      <div class="hero"><p>10 个施工现场场景，21 处隐患。点击排查、看整改、读依据。</p></div>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>实景关卡</span></div>
+        <div class="stat"><b>21</b><span>隐患判定点</span></div>
+        <div class="stat"><b id="starTotal">0</b><span>已获星星</span></div>
       </div>
-
-      <div class="guide-strip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></svg>
-        <div><b>玩法：</b>点击图中隐患 → 局部消除并查看安全版本 → 读完解析继续排查 → 找齐后对比整改前后。</div>
-      </div>
-
-      <div class="section-head">
-        <h2>选择场景</h2>
-        <span>按难度排序 · 全部解锁</span>
-      </div>
+      <div class="guide"><i>!</i><div><b>玩法：</b>点击图中隐患 → 查看解析 → 找齐后对比安全版本。</div></div>
+      <div class="section-head"><h2>选择场景</h2><span>按难度排序 · 全部解锁</span></div>
       <div class="level-grid" id="levelGrid"></div>
-
-      <div class="home-foot">
-        <span><a href="index.html">游戏介绍</a> · 隐患识别训练</span>
-        <span>v1.0</span>
-      </div>
+      <div class="home-foot"><span><a href="index.html">游戏介绍</a> · 安全工程隐患识别训练</span><span>v1.0</span></div>
     </div>
   </section>
 
-  <!-- GAME -->
   <section class="screen" id="gameScreen">
     <div class="game-head">
-      <button class="icon-btn" id="backBtn" aria-label="返回">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
-      <div class="game-title">
-        <h2 id="gameTitle">临边平台</h2>
-        <p id="gameSub">第 1 关 · 高处作业</p>
-      </div>
-      <button class="sound-btn" id="soundBtn" type="button" aria-label="关闭音效" title="音效开">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 9v6h4l5 4V5L8 9H4Z"/>
-          <path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7"/>
-          <path class="wave" d="M19 6a8.5 8.5 0 0 1 0 12"/>
-        </svg>
-      </button>
+      <button class="icon-btn" id="backBtn" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="game-title"><h2 id="gameTitle">临边平台</h2><p id="gameSub">第 1 关 · 高处作业</p></div>
+      <button class="sound-btn" id="soundBtn" aria-label="音效开关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="wave" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
       <div class="timer" id="timer">00:00</div>
     </div>
-
     <div class="progress-row">
       <div class="progress-text">已发现 <b id="foundCount">0</b> / <span id="totalCount">2</span></div>
       <div class="progress-track"><i id="progressBar"></i></div>
-      <button class="hint-btn" id="hintBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></svg>
-        提示
-      </button>
+      <button class="hint-btn" id="hintBtn">提示</button>
     </div>
-
     <div class="stage-wrap">
       <div class="stage" id="stage">
         <img class="layer safe-layer" id="safeImg" alt="安全版本" />
@@ -444,89 +202,42 @@
         <div class="stage-counter" id="stageCounter">0 / 2</div>
       </div>
     </div>
-
-    <div class="coach">
-      <span class="coach-mark">!</span>
-      <div>
-        <b>排查顺序</b>
-        <span>先看人的防护，再看物与环境，最后看管理和应急措施。</span>
-      </div>
-    </div>
-
-    <div class="game-foot">
-      <div class="foot-note"><i></i><span>找齐全部隐患，解锁安全版本</span></div>
-      <div class="dots" id="dots"></div>
-    </div>
+    <div class="coach"><i>!</i><div><b>排查顺序</b><span>先看人的防护，再看物与环境，最后看管理和应急措施。</span></div></div>
+    <div class="game-foot"><div class="foot-note"><i></i>找齐全部隐患，解锁安全版本</div><div class="dots" id="dots"></div></div>
   </section>
 
-  <!-- EXPLANATION SHEET -->
   <div class="sheet-wrap" id="sheetWrap">
-    <div class="sheet-backdrop" id="sheetBackdrop"></div>
-    <article class="sheet" id="sheet">
+    <div class="sheet-mask" id="sheetMask"></div>
+    <article class="sheet">
       <div class="sheet-grip"></div>
-      <div class="sheet-top">
-        <span class="badge high" id="sheetBadge">高风险</span>
-        <span class="sheet-index" id="sheetIndex">隐患 1 / 2</span>
-      </div>
-      <h3 id="sheetTitle">未佩戴安全帽</h3>
-      <p class="sheet-risk" id="sheetRisk">物体打击、坠落撞击</p>
-      <div class="sheet-block">
-        <h4>为什么危险</h4>
-        <p id="sheetWhy"></p>
-      </div>
-      <div class="sheet-block fix">
-        <h4>正确做法</h4>
-        <p id="sheetFix"></p>
-      </div>
-      <div class="sheet-standard">
-        <span>依据</span>
-        <p id="sheetStd"></p>
-      </div>
+      <div class="sheet-top"><span class="badge high" id="sheetBadge">高风险</span><span class="sheet-index" id="sheetIndex"></span></div>
+      <h3 id="sheetTitle"></h3><p class="sheet-risk" id="sheetRisk"></p>
+      <div class="sheet-block"><h4>为什么危险</h4><p id="sheetWhy"></p></div>
+      <div class="sheet-block fix"><h4>正确做法</h4><p id="sheetFix"></p></div>
+      <div class="standard"><span>依据</span><p id="sheetStd"></p></div>
       <button class="primary yellow" id="sheetBtn">继续排查</button>
     </article>
   </div>
 
-  <!-- RESULT -->
-  <div class="modal-wrap" id="resultWrap">
-    <div class="modal-backdrop" id="resultBackdrop"></div>
-    <article class="result-card">
-      <span class="result-badge">Rectified</span>
-      <h2>隐患全部消除</h2>
-      <p class="result-sub" id="resultSub">安全版本已解锁，看看整改前后的差别。</p>
+  <div class="modal" id="resultModal">
+    <div class="modal-mask"></div>
+    <article class="result">
+      <span class="result-badge">RECTIFIED</span><h2>隐患全部消除</h2><p class="result-sub" id="resultSub"></p>
       <div class="result-stars" id="resultStars"></div>
-      <div class="result-stats">
-        <div class="result-stat"><b id="resultTime">00:00</b><span>用时</span></div>
-        <div class="result-stat"><b id="resultErrors">0</b><span>误点</span></div>
-        <div class="result-stat"><b id="resultHints">0</b><span>提示</span></div>
-      </div>
+      <div class="result-stats"><div class="result-stat"><b id="resultTime">00:00</b><span>用时</span></div><div class="result-stat"><b id="resultErrors">0</b><span>误点</span></div><div class="result-stat"><b id="resultHints">0</b><span>提示</span></div></div>
       <div class="result-list" id="resultList"></div>
-      <div class="result-actions">
-        <button class="outline-btn" id="compareBtn">整改前后对比</button>
-        <button class="primary yellow" id="nextBtn">下一关</button>
-      </div>
+      <div class="result-actions"><button class="outline" id="compareBtn">整改前后对比</button><button class="primary yellow" id="nextBtn">下一关</button></div>
       <button class="text-btn" id="replayBtn">再玩一次</button>
     </article>
   </div>
 
-  <!-- COMPARE -->
-  <div class="modal-wrap" id="compareWrap">
-    <div class="modal-backdrop" id="compareBackdrop"></div>
+  <div class="modal" id="compareModal">
+    <div class="modal-mask" id="compareMask"></div>
     <article class="compare-card">
-      <div class="compare-head">
-        <h3>整改前后对比</h3>
-        <button class="compare-close" id="compareClose" aria-label="关闭">✕</button>
-      </div>
-      <div class="compare-stage" id="compareStage">
-        <img id="compareHazard" alt="整改前" />
-        <div class="compare-safe" id="compareSafe"><img id="compareSafeImg" alt="整改后" /></div>
-        <div class="compare-line" id="compareLine"></div>
-        <span class="compare-label before">整改前</span>
-        <span class="compare-label after">整改后</span>
-        <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" aria-label="对比滑块" />
-      </div>
+      <div class="compare-head"><h3>整改前后对比</h3><button class="compare-close" id="compareClose">✕</button></div>
+      <div class="compare-stage"><img id="compareHazard" alt="整改前" /><div class="compare-safe" id="compareSafe"><img id="compareSafeImg" alt="整改后" /></div><div class="compare-line" id="compareLine"></div><span class="compare-label before">整改前</span><span class="compare-label after">整改后</span><input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" /></div>
     </article>
   </div>
-
   <div class="toast" id="toast"></div>
 </div>
 
@@ -534,486 +245,89 @@
 <script>
 (function(){
   "use strict";
-  const GAME = window.SAFETY_GAME;
-  const $ = (s, r=document) => r.querySelector(s);
-  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
-  const STORE_KEY = "safety-zhaocha-progress-v1";
-  const SOUND_KEY = "safety-zhaocha-sound-v1";
-  const asset = p => p;
-  const svgStar = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/></svg>';
-
-  const SOUND_SRC = {
-    tap: "assets/audio/tap.wav",
-    correct: "assets/audio/correct.wav",
-    wrong: "assets/audio/wrong.wav",
-    hint: "assets/audio/hint.wav",
-    complete: "assets/audio/complete.wav",
-  };
-  const SOUND_VOLUME = { tap: 0.18, correct: 0.42, wrong: 0.38, hint: 0.28, complete: 0.45 };
-  let soundOn = true;
-  try { soundOn = localStorage.getItem(SOUND_KEY) !== "off"; } catch(e){}
-  const soundCache = {};
-  Object.keys(SOUND_SRC).forEach(name=>{
-    const audio = new Audio(SOUND_SRC[name]);
-    audio.preload = "auto";
-    audio.volume = SOUND_VOLUME[name] || 0.4;
-    soundCache[name] = audio;
-  });
-
-  function playSound(name){
-    if (!soundOn || !soundCache[name]) return;
-    try {
-      const audio = soundCache[name];
-      audio.pause();
-      audio.currentTime = 0;
-      const p = audio.play();
-      if (p && p.catch) p.catch(()=>{});
-    } catch(e){}
-  }
-
-  function updateSoundBtn(){
-    const btn = $("#soundBtn");
-    if (!btn) return;
-    btn.classList.toggle("off", !soundOn);
-    btn.setAttribute("aria-label", soundOn ? "关闭音效" : "开启音效");
-    btn.setAttribute("title", soundOn ? "音效开" : "音效关");
-  }
-
-  function toggleSound(){
-    soundOn = !soundOn;
-    try { localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch(e){}
-    updateSoundBtn();
-    if (soundOn) playSound("tap");
-    toast(soundOn ? "音效已开启" : "音效已关闭", "", 1100);
-  }
-
-  const state = {
-    levelIndex: 0,
-    found: new Set(),
-    errors: 0,
-    hints: 0,
-    startAt: 0,
-    elapsed: 0,
-    timerId: null,
-    complete: false,
-    sheetOpen: false,
-    lastHazard: null,
-    review: false,
-  };
-
-  let progress = loadProgress();
-
-  function loadProgress(){
-    try {
-      const raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return {stars:{}};
-      const p = JSON.parse(raw);
-      return p && typeof p === "object" ? {stars: p.stars || {}} : {stars:{}};
-    } catch(e){ return {stars:{}}; }
-  }
-  function saveProgress(){
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch(e){}
-  }
-  function totalStars(){
-    return Object.values(progress.stars || {}).reduce((a,b)=>a+(b||0),0);
-  }
-  function fmt(sec){
-    sec = Math.max(0, Math.floor(sec));
-    return String(Math.floor(sec/60)).padStart(2,"0") + ":" + String(sec%60).padStart(2,"0");
-  }
-  function toast(msg, kind="", duration=1700){
-    const t = $("#toast");
-    t.textContent = msg;
-    t.className = "toast show" + (kind ? " "+kind : "");
-    clearTimeout(t._tid);
-    t._tid = setTimeout(()=>{ t.className = "toast" + (kind ? " "+kind : ""); }, duration);
-  }
-  function starMarkup(n, sizeClass=""){
-    return [0,1,2].map(i => `<span class="star ${i<n?"on":""} ${sizeClass}">${svgStar}</span>`).join("");
-  }
-
+  const GAME=window.SAFETY_GAME, $=s=>document.querySelector(s), app=$("#app");
+  const SKEY="safety-game-stars-v1", AKEY="safety-game-sound-v1";
+  let stars={}; try{stars=JSON.parse(localStorage.getItem(SKEY)||"{}")}catch(e){}
+  let soundOn=true; try{soundOn=localStorage.getItem(AKEY)!=="off"}catch(e){}
+  const SOUND={tap:"assets/audio/tap.wav",correct:"assets/audio/correct.wav",wrong:"assets/audio/wrong.wav",hint:"assets/audio/hint.wav",complete:"assets/audio/complete.wav"};
+  const VOL={tap:.18,correct:.42,wrong:.38,hint:.28,complete:.45};
+  const cache={}; Object.keys(SOUND).forEach(k=>{const a=new Audio(SOUND[k]);a.preload="auto";a.volume=VOL[k];cache[k]=a});
+  function play(n){if(!soundOn||!cache[n])return;try{const a=cache[n];a.pause();a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+  const state={idx:0,found:new Set(),errors:0,hints:0,start:0,elapsed:0,timer:null,done:false,sheet:false};
+  function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+  function lv(){return GAME.levels[state.idx]}
+  function saveStars(){try{localStorage.setItem(SKEY,JSON.stringify(stars))}catch(e){}}
+  function starHtml(n){return [0,1,2].map(i=>`<span class="${i<n?"on":""}">★</span>`).join("")}
+  function totalStars(){return Object.values(stars).reduce((a,b)=>a+(b||0),0)}
+  function toast(msg,d=1500){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),d)}
+  function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));app.scrollTop=0;window.scrollTo(0,0)}
   function renderHome(){
-    $("#starTotal").textContent = totalStars();
-    const grid = $("#levelGrid");
-    grid.innerHTML = GAME.levels.map((lv, i)=>{
-      const stars = progress.stars[lv.id] || 0;
-      return `
-        <button class="level-card" data-index="${i}" aria-label="第${lv.order}关 ${lv.title}">
-          <div class="level-thumb">
-            <img src="${asset(lv.hazardImage)}" alt="${lv.title}" loading="lazy" />
-            <span class="level-no">${String(lv.order).padStart(2,"0")}</span>
-            <span class="level-tag">${lv.category}</span>
-            <div class="level-meta">
-              <strong>${lv.title}</strong>
-              <span>${lv.subtitle}</span>
-            </div>
-          </div>
-          <div class="level-bottom">
-            <span class="hazard-count"><b>${lv.hazards.length}</b> 处隐患</span>
-            <span class="stars">${starMarkup(stars)}</span>
-          </div>
-        </button>`;
+    $("#starTotal").textContent=totalStars();
+    $("#levelGrid").innerHTML=GAME.levels.map((x,i)=>{
+      const n=stars[x.id]||0;
+      return `<button class="level-card" data-i="${i}"><div class="level-thumb"><img src="${x.hazardImage}" alt="${x.title}" loading="lazy"><span class="level-no">${String(x.order).padStart(2,"0")}</span><span class="level-tag">${x.category}</span><div class="level-meta"><strong>${x.title}</strong><span>${x.subtitle}</span></div></div><div class="level-bottom"><span><b>${x.hazards.length}</b> 处隐患</span><span class="stars">${starHtml(n)}</span></div></button>`;
     }).join("");
-    $$(".level-card", grid).forEach(btn=>{
-      btn.addEventListener("click", ()=> startLevel(Number(btn.dataset.index)));
-    });
+    document.querySelectorAll(".level-card").forEach(b=>b.onclick=()=>start(+b.dataset.i));
   }
-
-  function showScreen(id){
-    $$(".screen").forEach(s=>s.classList.toggle("active", s.id===id));
-    $("#app").scrollTop = 0;
-    window.scrollTo({top:0, behavior:"instant"});
+  function start(i){
+    play("tap");state.idx=i;state.found=new Set();state.errors=0;state.hints=0;state.elapsed=0;state.done=false;state.sheet=false;
+    clearInterval(state.timer);showScreen("gameScreen");renderLevel();state.start=Date.now();
+    state.timer=setInterval(()=>{state.elapsed=(Date.now()-state.start)/1000;$("#timer").textContent=fmt(state.elapsed)},250);$("#timer").textContent="00:00";
   }
-
-  function startLevel(index){
-    playSound("tap");
-    state.levelIndex = index;
-    state.found = new Set();
-    state.errors = 0;
-    state.hints = 0;
-    state.elapsed = 0;
-    state.complete = false;
-    state.sheetOpen = false;
-    state.lastHazard = null;
-    state.review = false;
-    clearInterval(state.timerId);
-    showScreen("gameScreen");
-    renderLevel();
-    state.startAt = Date.now();
-    state.timerId = setInterval(()=>{
-      state.elapsed = (Date.now() - state.startAt)/1000;
-      $("#timer").textContent = fmt(state.elapsed);
-    }, 250);
-    $("#timer").textContent = "00:00";
-  }
-
-  function currentLevel(){ return GAME.levels[state.levelIndex]; }
-
   function renderLevel(){
-    const lv = currentLevel();
-    $("#gameTitle").textContent = lv.title;
-    $("#gameSub").textContent = `第 ${lv.order} 关 · ${lv.category}`;
-    $("#safeImg").src = asset(lv.safeImage);
-    $("#hazardImg").src = asset(lv.hazardImage);
-    $("#totalCount").textContent = lv.hazards.length;
-    $("#foundCount").textContent = 0;
-    $("#progressBar").style.width = "0%";
-    $("#stage").classList.remove("complete","shake");
-    $("#stageBadge").textContent = "点击图中隐患";
-    $("#stageCounter").textContent = `0 / ${lv.hazards.length}`;
-    $("#patches").innerHTML = "";
-    $("#ripples").innerHTML = "";
-    $("#hintRing").className = "hint-ring";
-    renderDots();
-    updateHUD();
-    toast(lv.intro, "", 2400);
+    const x=lv();$("#gameTitle").textContent=x.title;$("#gameSub").textContent=`第 ${x.order} 关 · ${x.category}`;
+    $("#safeImg").src=x.safeImage;$("#hazardImg").src=x.hazardImage;$("#totalCount").textContent=x.hazards.length;
+    $("#foundCount").textContent="0";$("#progressBar").style.width="0%";$("#stage").classList.remove("complete","shake");$("#stageBadge").textContent="点击图中隐患";$("#stageCounter").textContent=`0 / ${x.hazards.length}`;
+    $("#patches").innerHTML="";$("#ripples").innerHTML="";$("#hintRing").className="hint-ring";renderDots();updateHud();toast(x.intro,2200);
   }
-
-  function renderDots(){
-    const lv = currentLevel();
-    $("#dots").innerHTML = lv.hazards.map((_,i)=>
-      `<span class="dot-pill ${state.found.has(i)?"on":""}"></span>`
-    ).join("");
+  function renderDots(){$("#dots").innerHTML=lv().hazards.map((_,i)=>`<span class="dot ${state.found.has(i)?"on":""}"></span>`).join("")}
+  function updateHud(){const n=state.found.size,t=lv().hazards.length;$("#foundCount").textContent=n;$("#progressBar").style.width=(n/t*100)+"%";$("#stageCounter").textContent=`${n} / ${t}`}
+  function renderPatches(newest=-1){
+    const x=lv(),stage=$("#stage"),W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;const wrap=$("#patches");wrap.innerHTML="";
+    state.found.forEach(i=>{const r=x.hazards[i].reveal,left=(r.x-r.rx)*W,top=(r.y-r.ry)*H,w=r.rx*2*W,h=r.ry*2*H;
+      const p=document.createElement("div");p.className="patch"+(r.shape==="rect"?" rect":"");p.style.left=left+"px";p.style.top=top+"px";p.style.width=w+"px";p.style.height=h+"px";
+      p.style.backgroundImage=`url("${x.safeImage}")`;p.style.backgroundSize=`${W}px ${H}px`;p.style.backgroundPosition=`${-left}px ${-top}px`;if(i!==newest)p.style.animation="none";wrap.appendChild(p)});
   }
-
-  function updateHUD(){
-    const lv = currentLevel();
-    const n = state.found.size;
-    $("#foundCount").textContent = n;
-    $("#progressBar").style.width = (n / lv.hazards.length * 100) + "%";
-    $("#stageCounter").textContent = `${n} / ${lv.hazards.length}`;
-    $$("#dots .dot-pill").forEach((d,i)=>d.classList.toggle("on", state.found.has(i)));
-    if (n === lv.hazards.length) {
-      $$("#dots .dot-pill").forEach(d=>d.classList.add("all"));
-    }
-  }
-
-  function renderPatches(newestIndex=-1){
-    const lv = currentLevel();
-    const stage = $("#stage");
-    const W = stage.clientWidth, H = stage.clientHeight;
-    if (!W || !H) return;
-    const wrap = $("#patches");
-    wrap.innerHTML = "";
-    state.found.forEach(idx=>{
-      const h = lv.hazards[idx];
-      const r = h.reveal;
-      const left = (r.x - r.rx) * W;
-      const top  = (r.y - r.ry) * H;
-      const w = r.rx * 2 * W;
-      const hh = r.ry * 2 * H;
-      const patch = document.createElement("div");
-      patch.className = "patch" + (r.shape === "rect" ? " rect" : "");
-      patch.style.left = left + "px";
-      patch.style.top = top + "px";
-      patch.style.width = w + "px";
-      patch.style.height = hh + "px";
-      patch.style.backgroundImage = `url("${asset(lv.safeImage)}")`;
-      patch.style.backgroundSize = `${W}px ${H}px`;
-      patch.style.backgroundPosition = `${-left}px ${-top}px`;
-      if (idx !== newestIndex) patch.style.animation = "none";
-      wrap.appendChild(patch);
-    });
-  }
-
-  function hitTest(x, y){
-    const lv = currentLevel();
-    const pad = 0.008;
-    for (let i=0; i<lv.hazards.length; i++){
-      if (state.found.has(i)) continue;
-      for (const a of lv.hazards[i].hitAreas){
-        if (x >= a[0]-pad && x <= a[0]+a[2]+pad && y >= a[1]-pad && y <= a[1]+a[3]+pad){
-          return i;
-        }
-      }
-    }
-    return -1;
-  }
-
-  function ripple(x, y, good){
-    const stage = $("#stage");
-    const el = document.createElement("span");
-    el.className = "tap-ripple " + (good ? "good" : "bad");
-    el.style.left = (x*100) + "%";
-    el.style.top = (y*100) + "%";
-    $("#ripples").appendChild(el);
-    setTimeout(()=>el.remove(), 650);
-  }
-
-  function onStageTap(e){
-    if (state.sheetOpen || state.complete) return;
-    const stage = $("#stage");
-    const rect = stage.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    const idx = hitTest(x, y);
-    if (idx < 0){
-      playSound("wrong");
-      state.errors++;
-      ripple(x, y, false);
-      stage.classList.remove("shake");
-      void stage.offsetWidth;
-      stage.classList.add("shake");
-      if (navigator.vibrate) navigator.vibrate(40);
-      toast("这里没有隐患，再仔细看看", "bad", 1300);
-      if (state.errors === 3) setTimeout(()=>showHint(true), 500);
-      return;
-    }
-    foundHazard(idx, x, y);
-  }
-
-  function foundHazard(idx, x, y){
-    playSound("correct");
-    const lv = currentLevel();
-    const h = lv.hazards[idx];
-    state.lastHazard = idx;
-    state.found.add(idx);
-    ripple(x, y, true);
-    if (navigator.vibrate) navigator.vibrate([12,30,12]);
-    renderPatches(idx);
-    updateHUD();
-    renderDots();
-    $("#stage").classList.add("shake");
-    setTimeout(()=>$("#stage").classList.remove("shake"), 340);
-    setTimeout(()=>showSheet(idx), 380);
-  }
-
-  function showSheet(idx){
-    const lv = currentLevel();
-    const h = lv.hazards[idx];
-    state.sheetOpen = true;
-    $("#sheetBadge").className = "badge " + (h.severity === "high" ? "high" : "medium");
-    $("#sheetBadge").textContent = h.severity === "high" ? "高风险" : "中风险";
-    $("#sheetIndex").textContent = `隐患 ${state.found.size} / ${lv.hazards.length}`;
-    $("#sheetTitle").textContent = h.name;
-    $("#sheetRisk").textContent = h.risk;
-    $("#sheetWhy").textContent = h.why;
-    $("#sheetFix").textContent = h.fix;
-    $("#sheetStd").textContent = h.standard;
-    $("#sheetBtn").textContent = state.found.size === lv.hazards.length ? "查看整改结果" : "继续排查";
-    $("#sheetWrap").classList.add("open");
-  }
-
-  function closeSheet(){
-    if (!state.sheetOpen) return;
-    playSound("tap");
-    state.sheetOpen = false;
-    $("#sheetWrap").classList.remove("open");
-    const lv = currentLevel();
-    if (state.found.size === lv.hazards.length) {
-      setTimeout(finishLevel, 180);
-    }
-  }
-
-  function showHint(free=false){
-    if (state.sheetOpen || state.complete) return;
-    const lv = currentLevel();
-    const idx = lv.hazards.findIndex((_,i)=>!state.found.has(i));
-    if (idx < 0) return;
-    playSound("hint");
-    if (!free) {
-      state.hints++;
-      toast("提示已使用，本关星级会受影响", "", 1400);
-    } else {
-      toast("连续误点，给你一个免费提示", "", 1600);
-    }
-    const h = lv.hazards[idx];
-    const stage = $("#stage");
-    const ring = $("#hintRing");
-    const r = h.reveal;
-    const size = Math.max(r.rx*2, r.ry*2);
-    ring.style.left = ((r.x - size/2)*100) + "%";
-    ring.style.top = ((r.y - size/2)*100) + "%";
-    ring.style.width = (size*100) + "%";
-    ring.style.height = (size*100) + "%";
-    ring.className = "hint-ring";
-    void ring.offsetWidth;
-    ring.classList.add("show");
-    setTimeout(()=>{ ring.className = "hint-ring"; }, 3200);
-    setTimeout(()=>toast(h.tip, "good", 2600), 250);
-  }
-
-  function starsFor(errors, hints){
-    if (hints === 0 && errors <= 1) return 3;
-    if (hints <= 1 && errors <= 3) return 2;
-    return 1;
-  }
-
-  function finishLevel(){
-    if (state.complete) return;
-    playSound("complete");
-    state.complete = true;
-    clearInterval(state.timerId);
-    state.elapsed = Math.max(state.elapsed, (Date.now() - state.startAt)/1000);
-    $("#timer").textContent = fmt(state.elapsed);
-    const stage = $("#stage");
-    stage.classList.add("complete");
-    $("#stageBadge").textContent = "安全版本 · 隐患已消除";
-    $("#hintRing").className = "hint-ring";
-    const lv = currentLevel();
-    const stars = starsFor(state.errors, state.hints);
-    if ((progress.stars[lv.id] || 0) < stars){
-      progress.stars[lv.id] = stars;
-      saveProgress();
-    }
-    renderResult(stars);
-    setTimeout(()=>{
-      $("#resultWrap").classList.add("open");
-    }, 720);
-  }
-
-  function renderResult(stars){
-    const lv = currentLevel();
-    $("#resultSub").textContent = `${lv.title} · 安全版本已解锁，看看整改前后的差别。`;
-    $("#resultStars").innerHTML = starMarkup(stars);
-    $("#resultTime").textContent = fmt(state.elapsed);
-    $("#resultErrors").textContent = state.errors;
-    $("#resultHints").textContent = state.hints;
-    $("#resultList").innerHTML = lv.hazards.map(h=>
-      `<div class="result-item"><i>✓</i><span><b>${h.name}</b> · ${h.short}</span></div>`
-    ).join("");
-    $("#nextBtn").textContent = state.levelIndex >= GAME.levels.length-1 ? "回到首页" : "下一关";
-  }
-
-  function nextLevel(){
-    playSound("tap");
-    $("#resultWrap").classList.remove("open");
-    if (state.levelIndex >= GAME.levels.length-1){
-      showScreen("homeScreen");
-      renderHome();
-      window.scrollTo({top:0,behavior:"instant"});
-    } else {
-      startLevel(state.levelIndex + 1);
-    }
-  }
-
-  function openCompare(){
-    playSound("tap");
-    const lv = currentLevel();
-    $("#compareHazard").src = asset(lv.hazardImage);
-    $("#compareSafeImg").src = asset(lv.safeImage);
-    $("#compareRange").value = 50;
-    setCompare(50);
-    $("#compareWrap").classList.add("open");
-  }
-  function setCompare(v){
-    // v = split position from the left. Left of the split is the hazard image,
-    // right of the split is the safe image. Direction is RTL on the range so
-    // dragging left reveals more "before", dragging right more "after".
-    $("#compareSafe").style.clipPath = `inset(0 0 0 ${v}%)`;
-    $("#compareLine").style.left = v + "%";
-  }
-  function closeCompare(){ playSound("tap"); $("#compareWrap").classList.remove("open"); }
-
-  // events
-  $("#soundBtn").addEventListener("click", toggleSound);
-  $("#stage").addEventListener("click", onStageTap);
-  $("#sheetBtn").addEventListener("click", closeSheet);
-  $("#sheetBackdrop").addEventListener("click", closeSheet);
-  $("#hintBtn").addEventListener("click", ()=>showHint(false));
-  $("#backBtn").addEventListener("click", ()=>{
-    clearInterval(state.timerId);
-    showScreen("homeScreen");
-    renderHome();
+  function hit(x,y){const a=lv();for(let i=0;i<a.hazards.length;i++){if(state.found.has(i))continue;for(const r of a.hazards[i].hitAreas){if(x>=r[0]-.008&&x<=r[0]+r[2]+.008&&y>=r[1]-.008&&y<=r[1]+r[3]+.008)return i}}return -1}
+  function ripple(x,y,good){const e=document.createElement("span");e.className="tap-ripple "+(good?"good":"bad");e.style.left=x*100+"%";e.style.top=y*100+"%";$("#ripples").appendChild(e);setTimeout(()=>e.remove(),650)}
+  $("#stage").addEventListener("click",e=>{
+    if(state.sheet||state.done)return;const r=$("#stage").getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,i=hit(x,y);
+    if(i<0){play("wrong");state.errors++;ripple(x,y,false);const s=$("#stage");s.classList.remove("shake");void s.offsetWidth;s.classList.add("shake");toast("这里没有隐患，再仔细看看",1200);if(state.errors===3)setTimeout(()=>hint(true),500);return}
+    play("correct");const h=lv().hazards[i];state.found.add(i);ripple(x,y,true);renderPatches(i);updateHud();renderDots();setTimeout(()=>openSheet(i),320);
   });
-  $("#nextBtn").addEventListener("click", nextLevel);
-  $("#replayBtn").addEventListener("click", ()=>{
-    $("#resultWrap").classList.remove("open");
-    startLevel(state.levelIndex);
-  });
-  $("#compareBtn").addEventListener("click", openCompare);
-  $("#compareClose").addEventListener("click", closeCompare);
-  $("#compareBackdrop").addEventListener("click", closeCompare);
-  $("#compareRange").addEventListener("input", e=>setCompare(Number(e.target.value)));
-  $("#resetBtn").addEventListener("click", ()=>{
-    if (!confirm("确定清空所有关卡星级？")) return;
-    progress = {stars:{}};
-    saveProgress();
-    renderHome();
-    toast("进度已重置");
-  });
-  window.addEventListener("resize", ()=>{
-    if ($("#gameScreen").classList.contains("active")) renderPatches();
-  });
-  document.addEventListener("keydown", e=>{
-    if (e.key === "Escape"){
-      if ($("#compareWrap").classList.contains("open")) closeCompare();
-      else if (state.sheetOpen) closeSheet();
-    }
-  });
-
-  updateSoundBtn();
-  renderHome();
-
-  // Prototype-only deep links for review/screenshots: ?level=1&demo=sheet|complete
-  const params = new URLSearchParams(location.search);
-  const levelParam = Number(params.get("level"));
-  if (levelParam >= 1 && levelParam <= GAME.levels.length){
-    startLevel(levelParam - 1);
-    const demo = params.get("demo");
-    if (demo === "sheet"){
-      setTimeout(()=>{
-        const h = currentLevel().hazards[0];
-        foundHazard(0, h.reveal.x, h.reveal.y);
-      }, 700);
-    }
-    if (demo === "complete"){
-      setTimeout(()=>{
-        const lv = currentLevel();
-        state.startAt = Date.now() - 87000;
-        state.elapsed = 87;
-        $("#timer").textContent = "01:27";
-        lv.hazards.forEach((_,i)=>state.found.add(i));
-        renderPatches();
-        updateHUD();
-        renderDots();
-        finishLevel();
-      }, 800);
-    }
-    if (demo === "compare"){
-      setTimeout(openCompare, 800);
-    }
+  function openSheet(i){
+    const x=lv(),h=x.hazards[i];state.sheet=true;$("#sheetBadge").className="badge "+(h.severity==="high"?"high":"medium");$("#sheetBadge").textContent=h.severity==="high"?"高风险":"中风险";$("#sheetIndex").textContent=`隐患 ${state.found.size} / ${x.hazards.length}`;
+    $("#sheetTitle").textContent=h.name;$("#sheetRisk").textContent=h.risk;$("#sheetWhy").textContent=h.why;$("#sheetFix").textContent=h.fix;$("#sheetStd").textContent=h.standard;$("#sheetBtn").textContent=state.found.size===x.hazards.length?"查看整改结果":"继续排查";$("#sheetWrap").classList.add("open");
   }
+  function closeSheet(){if(!state.sheet)return;play("tap");state.sheet=false;$("#sheetWrap").classList.remove("open");if(state.found.size===lv().hazards.length)setTimeout(finish,180)}
+  $("#sheetBtn").onclick=closeSheet;$("#sheetMask").onclick=closeSheet;
+  function hint(free){
+    if(state.sheet||state.done)return;const x=lv(),i=x.hazards.findIndex((_,j)=>!state.found.has(j));if(i<0)return;play("hint");
+    if(!free){state.hints++;toast("提示已使用，本关星级会受影响",1200)}else{toast("连续误点，给你一个免费提示",1300)}
+    const r=x.hazards[i].reveal,size=Math.max(r.rx*2,r.ry*2),g=$("#hintRing");g.style.left=(r.x-size/2)*100+"%";g.style.top=(r.y-size/2)*100+"%";g.style.width=size*100+"%";g.style.height=size*100+"%";g.className="hint-ring";void g.offsetWidth;g.classList.add("show");setTimeout(()=>g.className="hint-ring",3200);setTimeout(()=>toast(x.hazards[i].tip,2200),250);
+  }
+  $("#hintBtn").onclick=()=>hint(false);
+  function finish(){
+    if(state.done)return;play("complete");state.done=true;clearInterval(state.timer);state.elapsed=Math.max(state.elapsed,(Date.now()-state.start)/1000);$("#timer").textContent=fmt(state.elapsed);const x=lv();$("#stage").classList.add("complete");$("#stageBadge").textContent="安全版本 · 隐患已消除";$("#hintRing").className="hint-ring";
+    const n=state.hints===0&&state.errors<=1?3:(state.hints<=1&&state.errors<=3?2:1);if((stars[x.id]||0)<n){stars[x.id]=n;saveStars()}
+    $("#resultSub").textContent=`${x.title} · 安全版本已解锁`;$("#resultStars").innerHTML=starHtml(n);$("#resultTime").textContent=fmt(state.elapsed);$("#resultErrors").textContent=state.errors;$("#resultHints").textContent=state.hints;
+    $("#resultList").innerHTML=x.hazards.map(h=>`<div class="result-item"><i>✓</i><span><b>${h.name}</b> · ${h.short}</span></div>`).join("");$("#nextBtn").textContent=state.idx>=GAME.levels.length-1?"回到首页":"下一关";setTimeout(()=>$("#resultModal").classList.add("open"),650);
+  }
+  $("#nextBtn").onclick=()=>{play("tap");$("#resultModal").classList.remove("open");if(state.idx>=GAME.levels.length-1){showScreen("homeScreen");renderHome()}else start(state.idx+1)};
+  $("#replayBtn").onclick=()=>{play("tap");$("#resultModal").classList.remove("open");start(state.idx)};
+  $("#backBtn").onclick=()=>{clearInterval(state.timer);showScreen("homeScreen");renderHome()};
+  function setCompare(v){$("#compareSafe").style.clipPath="inset(0 0 0 "+v+"%)";$("#compareLine").style.left=v+"%"}
+  $("#compareBtn").onclick=()=>{play("tap");const x=lv();$("#compareHazard").src=x.hazardImage;$("#compareSafeImg").src=x.safeImage;$("#compareRange").value=50;setCompare(50);$("#compareModal").classList.add("open")};
+  $("#compareClose").onclick=()=>{play("tap");$("#compareModal").classList.remove("open")};$("#compareMask").onclick=()=>{play("tap");$("#compareModal").classList.remove("open")};
+  $("#compareRange").oninput=e=>setCompare(+e.target.value);
+  function updateSound(){$("#soundBtn").classList.toggle("off",!soundOn);$("#soundBtn").setAttribute("aria-label",soundOn?"关闭音效":"开启音效")}
+  $("#soundBtn").onclick=()=>{soundOn=!soundOn;try{localStorage.setItem(AKEY,soundOn?"on":"off")}catch(e){}updateSound();if(soundOn)play("tap");toast(soundOn?"音效已开启":"音效已关闭",1000)};
+  window.addEventListener("resize",()=>{if($("#gameScreen").classList.contains("active"))renderPatches()});
+  updateSound();renderHome();
+  const p=new URLSearchParams(location.search),n=Number(p.get("level"));if(n>=1&&n<=GAME.levels.length)start(n-1);
+  if(p.get("demo")==="compare"){start(0);setTimeout(()=>$("#compareBtn").click(),700)}
+  if(p.get("demo")==="sheet"){start(0);setTimeout(()=>{state.found.add(0);renderPatches(0);updateHud();renderDots();openSheet(0)},700)}
+  if(p.get("demo")==="complete"){start(0);setTimeout(()=>{lv().hazards.forEach((_,i)=>state.found.add(i));renderPatches();updateHud();renderDots();finish()},700)}
 })();
 </script>
 </body>
